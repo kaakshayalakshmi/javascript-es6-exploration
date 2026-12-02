@@ -1,0 +1,7 @@
+const output = document.querySelector('#output'); const products = [{ id: 1, name: 'Notebook', category: 'Study', price: 60 }, { id: 2, name: 'Mouse', category: 'Tech', price: 899 }, { id: 3, name: 'Pen', category: 'Study', price: 20 }];
+const print = lines => { output.textContent = lines.join('\n'); console.log(lines.join('\n')); };
+document.querySelector('#runExamples').addEventListener('click', () => { const numbers = [1, 2, 3]; const doubled = numbers.map(n => n * 2); const even = numbers.filter(n => n % 2 === 0); const firstOver50 = products.find(product => product.price > 50); let count = 0; numbers.forEach(() => { count += 1; }); print([`1. map: ${doubled}`, `2. filter: ${even}`, `3. find: ${firstOver50.name}`, `4. forEach count: ${count}`]); });
+const render = list => { document.querySelector('#products').innerHTML = list.length ? list.map(product => `<div class="demo-item"><strong>${product.name}</strong> · ${product.category}<br>₹${product.price}</div>`).join('') : '<p>No matching products.</p>'; };
+render(products);
+document.querySelector('#search').addEventListener('input', event => { const term = event.target.value.toLowerCase(); render(products.filter(product => product.name.toLowerCase().includes(term) || product.category.toLowerCase().includes(term))); });
+document.querySelector('#findProduct').addEventListener('click', () => { const item = products.find(product => product.id === 2); document.querySelector('#findOutput').textContent = item ? `Found: ${item.name} — ₹${item.price}` : 'Not found'; });
